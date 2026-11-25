@@ -259,7 +259,7 @@ field
                     | "FIRST" => #FIRST
                     | "SECOND" => #SECOND
                     | "THIRD" => #THIRD
-                    | _ => raise(Not_found)
+                    | _ => Graphql_ppx_runtime.throw(Not_found)
                     }
                   },
                 }),
@@ -415,7 +415,7 @@ field
                     | "FIRST" => #FIRST
                     | "SECOND" => #SECOND
                     | "THIRD" => #THIRD
-                    | _ => raise(Not_found)
+                    | _ => Graphql_ppx_runtime.throw(Not_found)
                     }
                   },
                 }),

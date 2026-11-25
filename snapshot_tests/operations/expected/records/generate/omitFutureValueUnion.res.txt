@@ -270,7 +270,7 @@ name
               }: t_dogOrHuman_Human
             )
           })
-        | _ => raise(Not_found)
+        | _ => Graphql_ppx_runtime.throw(Not_found)
         }: t_dogOrHuman
       )
     },
@@ -432,7 +432,7 @@ name
               }: t_dogOrHuman_Human
             )
           })
-        | _ => raise(Not_found)
+        | _ => Graphql_ppx_runtime.throw(Not_found)
         }: t_dogOrHuman
       )
     },

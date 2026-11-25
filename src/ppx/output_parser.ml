@@ -50,8 +50,10 @@ let make_error_raiser message =
       [%expr raise (Failure ("graphql-ppx: " ^ [%e message]))]
     else [%expr raise (Failure "Unexpected GraphQL query response")]
   else if Ppx_config.verbose_error_handling () then
-    [%expr JsError.throwWithMessage ("graphql-ppx: " ^ [%e message])]
-  else [%expr JsError.throwWithMessage "Unexpected GraphQL query response"]
+    [%expr
+      Graphql_ppx_runtime.throwWithMessage ("graphql-ppx: " ^ [%e message])]
+  else [%expr
+      Graphql_ppx_runtime.throwWithMessage "Unexpected GraphQL query response"]
 
 let raw_value loc = ([%expr value] [@metaloc loc])
 
@@ -67,7 +69,8 @@ let generate_poly_enum_decoder loc enum_meta omit_future_value =
     | true ->
       Ast_helper.Exp.case (Ast_helper.Pat.any ())
         (Ast_helper.Exp.apply
-           (Ast_helper.Exp.ident (mknoloc (Longident.parse "raise")))
+           (Ast_helper.Exp.ident
+              (mknoloc (Longident.parse "Graphql_ppx_runtime.throw")))
            [
              ( Nolabel,
                Ast_helper.Exp.construct
@@ -318,7 +321,7 @@ and generate_poly_variant_selection_set_decoder config loc name fields path
   | false ->
     (* JSON.Decode.object is invalid ocaml *)
     [%expr
-      match Js.Json.decodeObject (Obj.magic value : JSON.t) with
+      match Graphql_ppx_runtime.decodeObject (Obj.magic value : JSON.t) with
       | None ->
         [%e
           make_error_raiser
@@ -412,7 +415,8 @@ and generate_poly_variant_union_decoder config loc _name fragments
     if omit_future_value then
       Ast_helper.Exp.case (Ast_helper.Pat.any ())
         (Ast_helper.Exp.apply
-           (Ast_helper.Exp.ident (mknoloc (Longident.parse "raise")))
+           (Ast_helper.Exp.ident
+              (mknoloc (Longident.parse "Graphql_ppx_runtime.throw")))
            [
              ( Nolabel,
                Ast_helper.Exp.construct

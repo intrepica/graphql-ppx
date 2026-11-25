@@ -32,6 +32,12 @@ esac
 # refmt_path="./node_modules/rescript/${platform}/refmt.exe"
 ppx_path="./_build/default/src/bin/bin.exe"
 bsc_path="./node_modules/rescript/cli/bsc.js"
+
+# compile the runtime so generated code can reference Graphql_ppx_runtime
+runtime_dir=snapshot_tests/.runtime
+mkdir -p "$runtime_dir"
+cp rescript-runtime/graphql_ppx_runtime.res "$runtime_dir/"
+$bsc_path "$runtime_dir/graphql_ppx_runtime.res" > "$runtime_dir/graphql_ppx_runtime.js" || exit 1
 declare -a configs=(
   'records'
   'template'
@@ -71,7 +77,7 @@ for config in "${configs[@]}"; do
     $bsc_path -ppx $ppx_path -bs-no-builtin-ppx -reprint-source $file &> $(snapshotGeneratePath $file $config) & maybeWait
 
     if [[ $config != "native" ]]; then
-      $bsc_path -I ./utilities -w -30 $bsc_opts -ppx "$ppx_path $opts" $file &> $(snapshotCompilePath $file $config) & maybeWait
+      $bsc_path -I ./utilities -I "$runtime_dir" -w -30 $bsc_opts -ppx "$ppx_path $opts" $file &> $(snapshotCompilePath $file $config) & maybeWait
     fi
   done
 done
@@ -82,7 +88,7 @@ if [[ $opts != "" ]]; then
 fi
 
 for file in snapshot_tests/operations/errors/*.res; do
-  cmd=("$bsc_path" -I ./utilities -w -30)
+  cmd=("$bsc_path" -I ./utilities -I "$runtime_dir" -w -30)
   if [[ $error_bsc_opts != "" ]]; then
     cmd+=("$error_bsc_opts")
   fi
@@ -94,6 +100,7 @@ wait
 
 rm snapshot_tests/operations/*.cm*
 rm snapshot_tests/operations/errors/*.cm*
+rm -rf "$runtime_dir"
 
 warningYellow='\033[0;33m'
 successGreen='\033[0;32m'

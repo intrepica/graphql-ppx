@@ -24,3 +24,4 @@ npm-debug.log
 *.res.js
 /ppx
 /ppx.exe
+/snapshot_tests/.runtime

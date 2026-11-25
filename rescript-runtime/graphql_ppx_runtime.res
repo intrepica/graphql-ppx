@@ -38,3 +38,16 @@ let rec deepMerge = (json1: JSON.t, json2: JSON.t) =>
     Obj.magic(obj1)
   | ((_, _, _), (_, _, _)) => json2
   }
+
+// Compatible with ReScript 11 and 12 (`raise` is deprecated in 12, `throw`
+// and `JsError` don't exist in 11)
+external throw: exn => 'a = "%raise"
+
+@new external makeError: string => exn = "Error"
+let throwWithMessage = (message: string) => throw(makeError(message))
+
+let decodeObject = (json: JSON.t) =>
+  switch json {
+  | Object(obj) => Some(obj)
+  | _ => None
+  }

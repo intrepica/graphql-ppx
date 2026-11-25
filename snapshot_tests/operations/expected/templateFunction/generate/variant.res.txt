@@ -127,9 +127,9 @@ name
   let parse = (value): t => {
     mutationForVariant: {
       let value = (value: Raw.t).mutationForVariant
-      switch Js.Json.decodeObject((Obj.magic(value): JSON.t)) {
+      switch Graphql_ppx_runtime.decodeObject((Obj.magic(value): JSON.t)) {
       | None =>
-        JsError.throwWithMessage(
+        Graphql_ppx_runtime.throwWithMessage(
           \"++"(
             "graphql-ppx: ",
             \"++"("Expected type ", \"++"("VariantTestResult", " to be an object")),
@@ -227,7 +227,7 @@ name
                     )
                   })
                 | Some(_) =>
-                  JsError.throwWithMessage(
+                  Graphql_ppx_runtime.throwWithMessage(
                     \"++"(
                       "graphql-ppx: ",
                       \"++"(
