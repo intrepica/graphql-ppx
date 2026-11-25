@@ -1,0 +1,13 @@
+
+  [1;31mWe've found a bug for you![0m
+  [36msnapshot_tests/operations/fragmentWithdifferentReturnType.res[0m
+
+  This array item has type: [1;31mstring[0m
+  But this array is expected to have items of type: [1;33mbool[0m
+
+  Arrays can only contain items of the same type.
+
+  Possible solutions:
+  - Convert all values in the array to the same type.
+  - Use a tuple, if your array is of fixed length. Tuples can mix types freely, and compiles to a JavaScript array. Example of a tuple: `let myTuple = (10, "hello", 15.5, true)
+

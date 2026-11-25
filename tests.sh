@@ -35,6 +35,7 @@ bsc_path="./node_modules/rescript/cli/bsc.js"
 declare -a configs=(
   'records'
   'template'
+  'templateFunction'
   'apollo'
   # 'native'
   # there is still a bug in the parser that prevents it from working on the current schema
@@ -50,6 +51,7 @@ for config in "${configs[@]}"; do
   case $config in
     "records" ) opts="" ;;
     "template") opts="-template-tag-location=gql -schema=graphql_schema.json" ;;
+    "templateFunction") opts="-template-tag-location=gql -template-tag-is-function -schema=graphql_schema.json" ;;
     "apollo"  ) opts="-apollo-mode -schema=graphql_schema.json" ;;
     "native"  ) opts="-native -schema=graphql_schema.json" ;;
     "records_schema" ) opts="-schema=schema.graphql" ;;

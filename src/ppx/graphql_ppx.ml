@@ -1026,6 +1026,12 @@ let args =
               template_tag_return_type = Some template_tag_return_type;
             })),
       "the import location for the template tag" );
+    ( "-template-tag-is-function",
+      Arg.Unit
+        (fun () ->
+          Ppx_config.update_config (fun current ->
+            { current with template_tag_is_function = Some true })),
+      " Call the template tag as a function instead of a tagged template" );
     ( "-fragment-in-query",
       Arg.String
         (function

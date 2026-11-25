@@ -109,6 +109,9 @@ These options facilitate template tag literal support
 
 - `templateTagReturnType`
 
+- `templateTagIsFunction` (command line: `-template-tag-is-function`): call the
+  template tag as a regular function instead of a tagged template literal
+
 ### extension
 
 We allow the extension of the GraphQL definition modules using the following
